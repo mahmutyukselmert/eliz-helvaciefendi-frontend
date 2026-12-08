@@ -1,0 +1,49 @@
+// Canvas noktaları logoyu oluşturur; ardından logo büyüyerek sayfayı açar.
+.site-preloader {
+  background: #11120f;
+  inset: 0;
+  overflow: hidden;
+  position: fixed;
+  z-index: 2000;
+
+  &__canvas,
+  &__logo {
+    left: 50%;
+    pointer-events: none;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  &__canvas {
+    height: 100%;
+    opacity: 1;
+    transition: opacity .26s ease;
+    width: 100%;
+  }
+
+  &__logo {
+    max-width: min(310px, 68vw);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.96);
+    transition: opacity .22s ease, transform .82s cubic-bezier(.76, 0, .24, 1);
+    width: 100%;
+  }
+
+  &.is-logo-visible {
+    .site-preloader__canvas { opacity: 0; }
+    .site-preloader__logo { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+
+  &.is-leaving {
+    .site-preloader__logo { opacity: 0; transform: translate(-50%, -50%) scale(7); }
+  }
+
+  &.is-hidden { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-preloader__canvas { display: none; }
+  .site-preloader__logo { opacity: 1; transform: translate(-50%, -50%); }
+  .site-preloader.is-leaving { opacity: 0; transition: opacity .15s ease; }
+}

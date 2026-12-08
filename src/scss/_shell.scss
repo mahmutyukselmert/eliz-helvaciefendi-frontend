@@ -1,0 +1,60 @@
+// Site genelindeki yatay hizayı tek yerden yönetir.
+// Bölüm içi oranlar tasarım kaynaklarındaki kurallarda kalır.
+:root {
+    --site-container-max: #{$site-container-max};
+    --site-header-gutter: #{$site-header-gutter};
+    --site-content-gutter: #{$site-content-gutter};
+}
+
+.site-container {
+    width: min(calc(100% - (var(--site-header-gutter) * 2)), var(--site-container-max));
+    margin-inline: auto;
+}
+
+.site-header {
+    display: block;
+    min-height: 0;
+    padding: 0;
+
+    &__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2.1875rem;
+        min-height: 6.75rem;
+    }
+
+    nav {
+        flex: 0 0 auto;
+    }
+}
+
+.site-footer {
+    padding-inline: 0;
+
+    .footer-main,
+    .footer-bottom {
+        width: min(calc(100% - (var(--site-content-gutter) * 2)), var(--site-container-max));
+        margin-inline: auto;
+    }
+}
+
+@media (max-width: 51.25rem) {
+    .site-header {
+        &__inner {
+            min-height: 5.625rem;
+            flex-wrap: wrap;
+        }
+
+        nav {
+            flex-basis: 100%;
+        }
+    }
+}
+
+@media (max-width: 47.5rem) {
+    :root {
+        --site-header-gutter: 6vw;
+        --site-content-gutter: 7vw;
+    }
+}

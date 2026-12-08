@@ -1,0 +1,9 @@
+allowBuilds:
+  '@parcel/watcher': false
+  cwebp-bin: false
+  esbuild: true
+  gifsicle: false
+  jpegtran-bin: false
+  optipng-bin: false
+  puppeteer: false
+  scrollreveal: false

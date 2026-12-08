@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ürünlerimiz | Helvacı Efendi</title>
+    <meta
+      name="description"
+      content="Menü — Helvacı Efendi. Bir kaşık mutluluk, geleneksel lezzetler ve yeni tatlar."
+    />
+    <!-- include:partials/head.html -->
+  </head>
+  <body id="top" class="inner-page page-lezzetler">
+    <!-- include:partials/header.html -->
+    <main id="main">
+      <section class="new-hero paper">
+        <div>
+          <p class="eyebrow">bir kaşık mutluluk</p>
+          <h1>
+            hangisinden
+            <br />
+            <span> başlayalım? </span>
+          </h1>
+          <p>Klasik helvalar, yeni favoriler ve günün tatlı molaları.</p>
+        </div>
+        <img src="assets/images/reference/menu-character.png" alt="" class="hero-art" />
+      </section>
+
+      <section class="products" id="lezzetler">
+        <div class="tabs" role="tablist" aria-label="Ürün kategorileri">
+            <button role="tab" aria-selected="true" data-home-category="Helva">helva</button>
+            <button role="tab" aria-selected="false" data-home-category="Tatlılar">tatlılar</button>
+            <button role="tab" aria-selected="false" data-home-category="Sandviç">sandviç</button>
+            <button role="tab" aria-selected="false" data-home-category="Bowl">bowl</button>
+        </div>
+        <!-- include:partials/section.home-products-cards.html -->
+      </section>
+
+    </main>
+    <!-- include:partials/footer.html -->
+  </body>
+</html>
